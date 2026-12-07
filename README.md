@@ -4,7 +4,9 @@ A [Claude Code](https://claude.com/claude-code) **skill** that teaches Claude to
 interact with a serial port / UART / COM port or an RTT target using the
 [`scope`](https://github.com/matheuswhite/scope-rs) serial monitor in **headless
 mode** — connecting, sending text / commands / raw bytes, and reading the device's
-replies, all without the TUI.
+replies, all without the TUI. It also covers running Lua plugin **test suites** from
+a script or CI (`--plugin` / `--test`, with meaningful exit codes) and a **simulated
+device** (the `sim` port) so a flow can be tried with no hardware.
 
 The skill triggers automatically whenever you ask Claude to talk to, read from, send
 data to, or debug a serial device or RTT target from the terminal.
@@ -48,7 +50,9 @@ with `SCOPE_TRANSPORT`:
 
 ## Requirements
 
-- **`scope`** on `PATH`, or built from the scope-rs checkout
+- **`scope`** on `PATH` — **0.7.0 or later** for the `sim` port, `--plugin` / `--test`,
+  `!test`, `!help`, the `$$` escape and RTT's `--elf` / `--addr` / `--speed`
+  (`scope --version`). The headless bridge itself works on older builds. Or built from the scope-rs checkout
   (`cargo build --bin scope`, then point `SCOPE_BIN` at `target/debug/scope`).
 - **`tmux`** — only for `SCOPE_TRANSPORT=tmux`. `brew install tmux` (or your package
   manager). The default `pipe` transport needs neither tmux nor a PTY.
@@ -67,4 +71,5 @@ scope_quit && scope_cleanup
 
 See the comments in `scripts/scope-drive.sh` and the full behaviour notes in
 [`SKILL.md`](./SKILL.md) (transports, line endings, no-local-echo, stdin-EOF quit,
-which commands work in headless, the macOS virtual-port caveat, etc.).
+which commands work in headless, simulating a device with `sim`, running test suites
+with `--test` and its exit codes, locating the RTT control block, etc.).
